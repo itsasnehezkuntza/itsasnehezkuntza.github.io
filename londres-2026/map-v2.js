@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const EMOJI={
-gatwick:"✈️",home:"🏠",farringdon:"🚉",tower:"🏰",docks:"⛵",bridge:"🌉",
+gatwick:"✈️",home:"🏠",shadwell:"🚉",bank:"🚇",londonbridge:"🚉",farringdon:"🚉",tower:"🏰",docks:"⛵",bridge:"🌉",
 hays:"🏛️",borough:"🥙",monument:"🔥",dunstan:"🌿",garden:"🌇",leaden:"🛍️",
 stpaul:"⛪",millennium:"🌉",science:"🔬",natural:"🦖",harrods:"🛍️",
 piccadilly:"📺",fortnum:"🫖",carnaby:"🎄",hamleys:"🧸",oxford:"✨",winter:"🎢",
@@ -14,7 +14,7 @@ platform:"🪄",stalbansstation:"🚉",stalbans:"⛪",stalbansclock:"🕰️",
 stalbansmarket:"🧺",camden:"🛍️",greenwich:"⛵"
 };
 const WIKI={
-gatwick:"Gatwick Airport",home:"Barbican Estate",farringdon:"Farringdon station",
+gatwick:"Gatwick Airport",shadwell:"Shadwell DLR station",bank:"Bank and Monument stations",londonbridge:"London Bridge station",farringdon:"Farringdon station",
 tower:"Tower of London",docks:"St Katharine Docks",bridge:"Tower Bridge",
 hays:"Hay's Galleria",borough:"Borough Market",monument:"Monument to the Great Fire of London",
 dunstan:"St Dunstan-in-the-East",garden:"120 Fenchurch Street",
@@ -172,7 +172,10 @@ function distanceKm(a,b){
 function transportBetween(d,a,b){
  const key=a.place+">"+b.place;
  const override={
-  "gatwick>farringdon":"train","farringdon>gatwick":"train",
+  "gatwick>londonbridge":"train","londonbridge>gatwick":"train",
+  "londonbridge>bank":"metro","bank>londonbridge":"metro","bank>shadwell":"metro","shadwell>bank":"metro",
+  "shadwell>home":"walk","home>shadwell":"walk","home>londonbridge":"metro","shadwell>londonbridge":"metro",
+  "londonbridge>stalbansstation":"train","stalbansstation>londonbridge":"train",
   "farringdon>stalbansstation":"train","stalbansstation>farringdon":"train",
   "harrods>piccadilly":"metro",
   "home>kings":"metro","farringdon>kings":"metro",

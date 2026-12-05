@@ -9,8 +9,8 @@ const DAYS_PLUS={
  intro:"El primer día está dedicado a llegar sin prisas: aeropuerto, tren y alojamiento.",
  photos:[],
  notes:[
-  ["Tren a Londres","Comprobad el próximo Thameslink a Farringdon antes de bajar a los andenes.","https://www.thameslinkrailway.com/"],
-  ["Llegada al apartamento","El check-in es lo importante de esta noche. Si hay retraso, consultad las instrucciones de acceso."]
+  ["Tren a Londres","Comprobad el tren Thameslink/Southern a London Bridge; el domingo 6 hay obras. Desde allí, Northern line a Bank y DLR a Shadwell.","https://www.thameslinkrailway.com/"],
+  ["Llegada al apartamento","Confirmad las nuevas instrucciones de acceso a Marshgate House y avisad si llegáis tarde."]
  ]
 },
 "2026-12-07":{

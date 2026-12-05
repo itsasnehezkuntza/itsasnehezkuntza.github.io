@@ -2,31 +2,43 @@
 (function(){
 "use strict";
 const KEY="london2026_private_drive_link";
-function validateDrive(text){
+/* A portable folder code, not an authentication credential.
+   No folder ID is embedded in the site. Drive enforces account permissions. */
+const CODE_PREFIX="POLAR-";
+function folderId(value){
+  const raw=String(value||"").trim();
+  if(raw.startsWith(CODE_PREFIX)){
+    const id=raw.slice(CODE_PREFIX.length);
+    return /^[A-Za-z0-9_-]{12,100}$/.test(id)?id:"";
+  }
   try{
-    const url=new URL(text.trim());
+    const url=new URL(raw);
     if(url.protocol!=="https:"||url.hostname!=="drive.google.com")return "";
-    if(!/^\/drive\/(?:u\/\d+\/)?folders\/[A-Za-z0-9_-]{12,}\/?$/.test(url.pathname))return "";
-    return url.origin+url.pathname;
+    const m=url.pathname.match(/^\/drive\/(?:u\/\d+\/)?folders\/([A-Za-z0-9_-]{12,100})\/?$/);
+    return m?m[1]:"";
   }catch(e){return ""}
+}
+function validateDrive(value){
+  const id=folderId(value);
+  return id?"https://drive.google.com/drive/folders/"+id:"";
 }
 function setDriveStatus(message){
   const box=document.getElementById("private-drive-status");
   if(box)box.textContent=message;
 }
-function storedDrive(){return validateDrive(localStorage.getItem(KEY)||"")}
+function storedDrive(){try{return validateDrive(localStorage.getItem(KEY)||"")}catch(e){return ""}}
 window.savePrivateDrive=function(){
   const input=document.getElementById("private-drive-input");
   const candidate=validateDrive(input?.value||"");
-  if(!candidate){setDriveStatus("Pegad un enlace válido a una carpeta de Google Drive.");return}
-  localStorage.setItem(KEY,candidate);
+  if(!candidate){setDriveStatus("Introduce el código POLAR-… completo (respeta mayúsculas y minúsculas) o el enlace a una carpeta de Drive.");return}
+  try{localStorage.setItem(KEY,candidate)}catch(e){setDriveStatus("Este navegador no permite guardar el acceso.");return}
   refreshDrivePanel();
-  setDriveStatus("Enlace guardado solo en este navegador. Verificad que Drive esté en Acceso restringido.");
+  setDriveStatus("Carpeta vinculada. Pulsa Abrir / subir tickets y accede con tu cuenta de Google autorizada.");
 };
 window.forgetPrivateDrive=function(){
-  localStorage.removeItem(KEY);
+  try{localStorage.removeItem(KEY)}catch(e){}
   refreshDrivePanel();
-  setDriveStatus("Se ha quitado el enlace guardado de este dispositivo.");
+  setDriveStatus("Acceso quitado de este dispositivo. Los documentos siguen intactos en Drive.");
 };
 window.openPrivateDrive=function(){
   const link=storedDrive();
@@ -35,42 +47,45 @@ window.openPrivateDrive=function(){
   document.getElementById("private-drive-input")?.focus();
   document.getElementById("private-drive-panel")?.scrollIntoView({behavior:"smooth",block:"start"});
 };
+window.copyPrivateDriveCode=async function(){
+  const id=folderId(storedDrive());if(!id)return;
+  const code=CODE_PREFIX+id;
+  try{await navigator.clipboard.writeText(code);setDriveStatus("Código copiado. Compártelo únicamente con vuestra patrulla.");}
+  catch(e){const input=document.getElementById("private-drive-input");input.value=code;input.focus();input.select();setDriveStatus("Copia el código seleccionado y pásaselo a tus compañeros.");}
+};
 function refreshDrivePanel(){
-  const input=document.getElementById("private-drive-input"),link=storedDrive();
-  if(input)input.value=link;
+  const input=document.getElementById("private-drive-input"),link=storedDrive(),id=folderId(link);
+  if(input)input.value=id?CODE_PREFIX+id:"";
   const open=document.getElementById("private-drive-open");
   if(open){open.hidden=!link;open.href=link||"#"}
-  const deleteButton=document.getElementById("private-drive-forget");
-  if(deleteButton)deleteButton.hidden=!link;
+  for(const name of ["private-drive-forget","private-drive-copy"]){
+    const button=document.getElementById(name);if(button)button.hidden=!link;
+  }
+  const state=document.getElementById("private-drive-state");
+  if(state)state.textContent=link?"Carpeta vinculada · iniciar sesión en Drive al abrir":"Introduce el código del grupo";
 }
 function setupPrivateDrive(){
   const view=document.getElementById("files-view");
   if(!view||document.getElementById("private-drive-panel"))return;
   const html=document.createElement("section");
-  html.id="private-drive-panel";
-  html.className="private-drive-panel";
+  html.id="private-drive-panel";html.className="private-drive-panel";
   html.innerHTML=
-  '<div class="private-kicker">DOCUMENTACIÓN PRIVADA</div>'+
-  '<h3>📁 Vuestra carpeta de Google Drive</h3>'+
-  '<p>Los billetes y las confirmaciones deben permanecer en Drive, con permiso solo para las tres personas. Aquí podéis guardar un acceso rápido sin publicar la URL en GitHub.</p>'+
-  '<label for="private-drive-input">Enlace privado de la carpeta</label>'+
-  '<input id="private-drive-input" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí el enlace de Drive" />'+
-  '<div class="private-actions"><button class="primary-btn" type="button" onclick="savePrivateDrive()">Guardar en este móvil</button>'+
-  '<a class="small-btn" id="private-drive-open" href="#" target="_blank" rel="noopener noreferrer" hidden>📂 Abrir Drive ↗</a>'+
-  '<button class="small-btn" id="private-drive-forget" type="button" onclick="forgetPrivateDrive()" hidden>Quitar enlace</button></div>'+
-  '<div class="private-warning">🔒 Importante: Drive debe tener «Acceso general → Restringido» y cada uno de vosotros acceso individual. Comprobad los permisos de la carpeta y de cada documento antes de compartir. Guardar aquí el enlace NO modifica esos permisos.</div>'+
-  '<p id="private-drive-status" role="status"></p>';
-  const firstHelp=view.querySelector(".help-card");
-  if(firstHelp)firstHelp.before(html);else view.prepend(html);
+  '<div class="private-kicker">LA PATRULLA POLAR · TICKETS COMPARTIDOS</div>'+
+  '<h3>🔑 Vuestro código de viaje</h3>'+
+  '<p id="private-drive-state" style="font-weight:750">Introduce el código del grupo</p>'+
+  '<p>Los tres podéis vincular la misma carpeta de Drive. Lo que subáis allí estará disponible para las cuentas con permiso, sin importar qué móvil uséis.</p>'+
+  '<form id="private-drive-form"><label for="private-drive-input">Código del viaje o enlace de la carpeta</label>'+
+  '<input id="private-drive-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="POLAR-…" required />'+
+  '<div class="private-actions"><button class="primary-btn" type="submit">Vincular código</button>'+
+  '<a class="small-btn" id="private-drive-open" href="#" target="_blank" rel="noopener noreferrer" hidden>📂 Abrir / subir tickets ↗</a>'+
+  '<button class="small-btn" id="private-drive-copy" type="button" onclick="copyPrivateDriveCode()" hidden>Copiar código</button>'+
+  '<button class="small-btn" id="private-drive-forget" type="button" onclick="forgetPrivateDrive()" hidden>Desvincular</button></div></form>'+
+  '<div class="private-warning">🔒 El código identifica la carpeta, no es una contraseña. En Drive mantened «Acceso general → Restringido» y añadid las tres cuentas como editoras para que todas puedan subir archivos. No pongáis los tickets en GitHub. Descargad las tarjetas de embarque antes de salir por si no hay Internet.</div>'+
+  '<p id="private-drive-status" role="status" aria-live="polite"></p>';
+  const head=view.querySelector(".pp-page-index");
+  if(head)head.after(html);else view.prepend(html);
+  html.querySelector("#private-drive-form").addEventListener("submit",e=>{e.preventDefault();window.savePrivateDrive()});
   refreshDrivePanel();
-  const hero=document.querySelector(".top-actions");
-  if(hero&&!document.getElementById("hero-drive-link")){
-    const btn=document.createElement("button");
-    btn.type="button";btn.className="hero-btn";btn.id="hero-drive-link";
-    btn.textContent="📁 Drive privado";
-    btn.onclick=()=>window.openPrivateDrive();
-    hero.append(btn);
-  }
 }
 let expanded=false;
 window.toggleFullMap=function(){

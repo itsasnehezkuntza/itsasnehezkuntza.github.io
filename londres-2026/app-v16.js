@@ -102,7 +102,7 @@ const CARD_SET=[
  {id:"winter",symbol:"🎡",hint:"MAR 08 · 17:00",title:"Winter Wonderland"},
  {id:"skate",symbol:"⛸️",hint:"MIÉ 09 · 21:00",title:"Somerset House"},
  {id:"flight",symbol:"✈",hint:"VUELOS · 06 / 10 / 12",title:"Vuelos y embarques"},
- {id:"lodging",symbol:"🏠",hint:"06–12 DIC",title:"Apartamento"}
+ {id:"lodging",symbol:"🏠",hint:"06–12 DIC",title:"Marshgate House"}
 ];
 function fileForBooking(id){
  const validCats=id==="flight"?["flight","flights"]:id==="lodging"?["lodging"]: [id];
@@ -115,7 +115,7 @@ function renderTicketCollection(){
   const file=fileForBooking(c.id);
   const status=bs?.status==="done"?"✓ Reservado":bs?.status==="skip"?"No se hace":"Por comprobar";
   const action=file?'<button type="button" data-open-local="'+safe(file.id)+'">Ver documento ↗</button>':
-   '<button type="button" data-open-drive>Carpeta privada ↗</button>';
+   '<button type="button" data-open-drive>Abrir / subir en Drive ↗</button>';
   return '<article class="pp-ticket-stamp">'+
    '<span aria-hidden="true">'+c.symbol+'</span>'+
    '<div class="pp-ticket-stamp-copy"><small>'+safe(c.hint)+'</small><strong>'+safe(c.title)+'</strong>'+
@@ -145,11 +145,11 @@ function mountTickets(){
 }
 function fixOutdatedHelp(){
  const p=document.querySelector("#files-view .help-card p");
- if(p)p.innerHTML='Para compartir las entradas, usad <b>la carpeta restringida de Drive</b> con vuestras tres cuentas. También podéis exportar una copia local para pasarla a otro móvil; <b>si Firebase no está activado, podéis seguir usando las copias manuales. Con Firebase, el código va acompañado de una cuenta autorizada</b>.';
+ if(p)p.innerHTML='Los archivos que subáis a la carpeta vinculada mediante el código estarán disponibles para quienes tengan permiso en Drive. Las copias locales son opcionales para llevar los tickets sin conexión. La checklist sigue guardándose localmente mientras Firebase no esté activado.';
  const panel=document.querySelector("#private-drive-panel .private-warning");
- if(panel)panel.innerHTML='🔒 Solo deben tener acceso las tres personas autorizadas. Compartir una carpeta con un código escrito en la web no protege los documentos: los permisos reales se gestionan en Google Drive.';
+ if(panel)panel.innerHTML='🔒 El código identifica la carpeta, no autentica. En Drive mantened Acceso general → Restringido y añadid las tres cuentas como editoras. Descargad las tarjetas de embarque antes de salir.';
  const line=document.querySelector("#files-view .help-card h3");
- if(line)line.textContent="✉ Compartir sin publicar los documentos";
+ if(line)line.textContent="✉ Copia sin conexión (opcional)";
 }
 function adaptMenus(){
  const oldBookings=document.querySelector("#bookings-view .warning");

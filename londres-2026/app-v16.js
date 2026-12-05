@@ -105,7 +105,7 @@ const CARD_SET=[
  {id:"lodging",symbol:"🏠",hint:"06–12 DIC",title:"Marshgate House"}
 ];
 function fileForBooking(id){
- const validCats=id==="flight"?["flight","flights"]:id==="lodging"?["lodging"]: [id];
+ const validCats=id==="flight"?["flight","flights"]:id==="lodging"?["lodging-new"]: [id];
  return files.find(f=>validCats.includes(f.cat));
 }
 function renderTicketCollection(){
@@ -113,7 +113,7 @@ function renderTicketCollection(){
  const cards=CARD_SET.map((c,i)=>{
   const b=BOOK.find(b=>b.id===c.id),bs=b?bookingState(c.id):null;
   const file=fileForBooking(c.id);
-  const status=bs?.status==="done"?"✓ Reservado":bs?.status==="skip"?"No se hace":"Por comprobar";
+  const status=c.id==="lodging"?"Nuevo alojamiento · revisar confirmación":bs?.status==="done"?"✓ Reservado":bs?.status==="skip"?"No se hace":"Por comprobar";
   const action=file?'<button type="button" data-open-local="'+safe(file.id)+'">Ver documento ↗</button>':
    '<button type="button" data-open-drive>Abrir / subir en Drive ↗</button>';
   return '<article class="pp-ticket-stamp">'+

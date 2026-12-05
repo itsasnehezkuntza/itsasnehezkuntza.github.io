@@ -27,34 +27,34 @@
 <link rel="stylesheet" href="./style-v11.css?v=13">
 <link rel="stylesheet" href="./style-v16.css?v=17">
 <link rel="stylesheet" href="./firebase-shared-v18.css?v=19">
-<style id="polar-simple-v23">
-html:not(.polar-unlocked) .app{display:none!important}
-#polar-gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#102c43,#214b62);color:white}
-html.polar-unlocked #polar-gate{display:none!important}
-.polar-login-card{width:min(100%,400px);background:#fffaf0;color:#173b49;border-radius:22px;padding:27px 24px;box-shadow:0 12px 50px #0003;text-align:center}
-.polar-login-card h1{font-size:30px;line-height:1.1;margin:8px 0}.polar-login-card p{margin:8px 0 18px}
-.polar-login-card label:not(.polar-remember){display:block;text-align:left;font-weight:700;margin-bottom:6px}
-#polar-access-code{display:block;width:100%;padding:14px;border:1px solid #9aacae;border-radius:10px;font-size:16px;background:white;color:#173b49}
-#polar-access-form button{display:block;width:100%;padding:14px;background:#173b49;color:white;border:0;border-radius:10px;font-weight:750;margin:15px 0 0}
-.polar-remember{display:flex;align-items:center;gap:8px;font-size:14px;text-align:left;margin-top:12px}
-#polar-access-status{font-size:13px;color:#a52c39;min-height:1.4em;margin:9px 0 0}
-.app .pp-hero,.app .pp-stamp-strip,#private-drive-panel,#ticket-collection,.pp-room-shortcut{display:none!important}
-.polar-compact-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 15px;background:#132d44;color:white}
-.polar-compact-header strong{font-size:19px;display:block;line-height:1.2}.polar-compact-header small{color:#d7e5ec}.polar-compact-header button{background:transparent;color:white;border:1px solid #ffffff65;border-radius:8px;padding:8px 10px;font-size:12px}
-.polar-shared-docs{margin:0 0 18px}.polar-shared-docs h2{font-size:23px;margin:0 0 4px}.polar-shared-docs p{font-size:13px;margin:6px 0 12px}
-.polar-doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:12px 0}
-.polar-doc-link{display:flex;align-items:center;gap:10px;text-decoration:none;background:white;color:#173b49;border:1px solid #d5e0dc;border-radius:12px;padding:13px;min-height:63px;font-weight:700;line-height:1.3}
-.polar-doc-link:hover{background:#edf4f2}.polar-doc-icon{font-size:23px;flex-shrink:0}.polar-doc-label{flex:1;overflow-wrap:anywhere}.polar-doc-arrow{color:#687e82}
-#polar-folder-link{display:block;text-align:center;text-decoration:none;padding:14px;background:#173b49;color:white;border-radius:12px;font-weight:750}
-.polar-local-fold{background:white;border:1px solid #d5e0dc;border-radius:12px;padding:13px;margin:14px 0}.polar-local-fold summary{cursor:pointer;font-weight:700;padding:4px}
-.app .main{padding-top:15px}
-@media(min-width:850px){.app .bottom-nav{position:static!important;display:flex;justify-content:center;max-width:none;margin:0 15px 14px;box-shadow:none}.app .main{padding-top:10px}}
+<style id="polar-tickets-v24">
+#files-view #private-drive-panel,#files-view #ticket-collection,#files-view .pp-room-shortcut{display:none!important}
+#files-view:not(.polar-tickets-unlocked)>:not(#polar-gate):not(.pp-page-index){display:none!important}
+#files-view.polar-tickets-unlocked #polar-gate{display:none!important}
+#files-view .polar-login-card{max-width:480px;margin:12px auto 24px;padding:24px;background:#fffaf0;border:1px solid #e8d5bc;box-shadow:0 6px 24px #49334a12;border-radius:16px;text-align:center}
+#files-view .polar-login-card h2{font-family:"Fraunces",Georgia,serif;font-size:30px;line-height:1.1;margin:7px 0}
+#files-view .polar-login-card p{margin:8px 0 16px}
+#polar-access-form label:not(.polar-remember){display:block;text-align:left;font-weight:800;margin-bottom:6px}
+#polar-access-code{display:block;width:100%;padding:13px;border:1px solid #cbb6a5;border-radius:8px;font-size:16px;background:#fffefa;color:#152d45}
+#polar-access-form button{display:block;width:100%;padding:13px;background:#193b55;color:#fffaf0;border:0;border-radius:8px;font-weight:800;margin:15px 0 0}
+#files-view .polar-remember{display:flex;align-items:center;gap:8px;font-size:13px;text-align:left;margin-top:12px}
+#polar-access-status{font-size:13px;color:#a52c39;min-height:1.4em;margin:8px 0 0!important}
+#files-view .polar-shared-docs{margin:10px 0 18px}
+#files-view .polar-shared-docs p{font-size:13px;margin:6px 0 12px}
+#files-view .polar-doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin:12px 0}
+#files-view .polar-doc-link{display:flex;align-items:center;gap:11px;text-decoration:none;background:#fffaf0;color:#152d45;border:1px dashed #d1b59d;border-radius:9px;padding:13px;min-height:70px;font-weight:800;line-height:1.3;box-shadow:0 3px 9px #49334a0d}
+#files-view .polar-doc-link:hover{background:#f9edd9}
+#files-view .polar-doc-icon{font-size:23px;flex-shrink:0;background:#f6e5d2;padding:8px;border-radius:8px}
+#files-view .polar-doc-label{flex:1;overflow-wrap:anywhere}
+#files-view .polar-doc-arrow{color:#b74954}
+#polar-folder-link{display:block;text-align:center;text-decoration:none;padding:14px;background:#193b55;color:#fffaf0;border-radius:8px;font-weight:800}
+#files-view .polar-local-fold{background:#fffaf0;border:1px solid #e6dfd2;border-radius:12px;padding:13px;margin:14px 0}
+#files-view .polar-local-fold summary{cursor:pointer;font-weight:700;padding:4px}
+#polar-lock{border:0;background:transparent;color:#a73d4d;font-weight:750;padding:8px 0;text-decoration:underline}
 </style>
 </head>
 <body>
-<section id="polar-gate" aria-label="Acceso al viaje"><div class="polar-login-card"><div aria-hidden="true" style="font-size:45px">🐾</div><h1>La Patrulla Polar</h1><p>Londres · 6–12 diciembre 2026</p><form id="polar-access-form"><label for="polar-access-code">Código de acceso</label><input id="polar-access-code" type="password" placeholder="Introduce vuestro código" autocomplete="off" autocapitalize="off" spellcheck="false" required><label class="polar-remember"><input id="polar-remember" type="checkbox" checked> Recordar en este dispositivo</label><button type="submit">Entrar al viaje ↗</button><p id="polar-access-status" role="status" aria-live="polite"></p></form><noscript>Activa JavaScript para abrir la guía.</noscript></div></section>
 <div class="app">
-<div class="polar-compact-header"><div><strong>🐾 La Patrulla Polar</strong><small>Londres · 6–12 dic. 2026</small></div><button id="polar-lock" type="button">Cerrar acceso</button></div>
 <header class="pp-hero">
  <div class="pp-masthead">
   <span class="pp-mastbrand">✦ LA PATRULLA POLAR</span>
@@ -132,8 +132,9 @@ html.polar-unlocked #polar-gate{display:none!important}
 </section>
 
 <section id="files-view" class="view">
-<section id="polar-shared-docs" class="polar-shared-docs"><h2>🎟️ Tickets y documentos</h2><p>Abre cada documento con tu cuenta de Google autorizada.</p><div id="polar-doc-grid" class="polar-doc-grid"></div><a id="polar-folder-link" href="#" target="_blank" rel="noopener noreferrer">📂 Ver todos / subir nuevos tickets ↗</a><p class="tiny muted">Los archivos nuevos aparecen en la carpeta de Drive. Descarga las tarjetas de embarque antes de salir para tenerlas sin conexión.</p></section>
 <div class="pp-page-index"><span class="pp-index-mark">02</span><div><div class="kicker">EL SOBRE DE VIAJE</div><h2 class="section-heading">Nuestros tickets</h2><p class="lead">Billetes, entradas y confirmaciones. Drive es la carpeta compartida; los archivos añadidos aquí se guardan en este dispositivo.</p><p class="pp-room-shortcut">🔑 Introducid vuestro código para abrir la carpeta compartida.</p></div><span class="pp-index-decor" aria-hidden="true">✉</span></div>
+<section id="polar-gate" aria-label="Acceso a los tickets"><div class="polar-login-card"><div aria-hidden="true" style="font-size:45px">🐾</div><div class="kicker">EL SOBRE DE VIAJE</div><h2>Vuestros tickets</h2><p>Introduce el código de la Patrulla para abrir los documentos.</p><form id="polar-access-form"><label for="polar-access-code">Código de acceso</label><input id="polar-access-code" type="password" placeholder="Introduce vuestro código" autocomplete="off" autocapitalize="off" spellcheck="false" required><label class="polar-remember"><input id="polar-remember" type="checkbox" checked> Recordar en este dispositivo</label><button type="submit">Ver tickets ↗</button><p id="polar-access-status" role="status" aria-live="polite"></p></form><noscript>Activa JavaScript para abrir los tickets.</noscript></div></section>
+<section id="polar-shared-docs" class="polar-shared-docs"><div class="kicker">DOCUMENTOS COMPARTIDOS</div><p>Abre cada documento con tu cuenta de Google autorizada.</p><div id="polar-doc-grid" class="polar-doc-grid"></div><a id="polar-folder-link" href="#" target="_blank" rel="noopener noreferrer">📂 Ver todos / subir nuevos tickets ↗</a><p class="tiny muted">Los archivos nuevos aparecen en la carpeta de Drive. Descarga las tarjetas de embarque antes de salir para tenerlas sin conexión.</p><button id="polar-lock" type="button">Cerrar acceso a tickets</button></section>
 <div class="help-card" style="margin:17px 0"><h3>📲 Copia sin conexión (opcional)</h3><p class="tiny">Usad la carpeta compartida para documentos comunes. Para llevar una copia local de la checklist y los archivos descargados, podéis exportar/importar una copia. Las listas locales no se sincronizan automáticamente.</p>
 <div class="route-buttons"><button class="primary-btn" onclick="exportBackup()">⬇ Exportar copia con tickets</button><button class="ghost-btn" onclick="document.getElementById('backup-import').click()">⬆ Importar copia</button></div><input id="backup-import" class="file-input" type="file" accept="application/json,.json" onchange="importBackup(event)"><p class="tiny muted" style="margin:10px 0 0">Las copias incluyen archivos adjuntos, notas y estados. Tratad el archivo exportado como documentación privada.</p></div>
 <div class="surface"><h3>➕ Guardar un documento sin conexión en este móvil</h3><div class="doc-toolbar"><select id="free-file-cat" aria-label="Tipo de documento"><option value="flights">✈️ Vuelos / embarque</option><option value="lodging-new">🏠 Nuevo alojamiento · Marshgate House</option><option value="other">📎 Otros documentos</option><option value="tower">🌉 Tower Bridge</option><option value="science">🔬 Science Museum</option><option value="natural">🦖 Natural History Museum</option><option value="winter">🎢 Winter Wonderland</option><option value="skate">⛸️ Somerset House</option></select><button class="primary-btn" onclick="document.getElementById('free-file-input').click()">Seleccionar archivos</button></div><input class="file-input" id="free-file-input" type="file" accept=".pdf,image/*,.pkpass" multiple onchange="uploadFiles(event,document.getElementById('free-file-cat').value)"><p class="tiny muted">Podéis guardar varios archivos por reserva, por ejemplo un ticket para cada persona.</p></div>
@@ -374,11 +375,11 @@ async function importBackup(event){let file=event.target.files?.[0];event.target
 <script src="./firebase-config.js?v=18" defer></script>
 <script src="./firebase-bridge-v18.js?v=21" defer></script>
 <script type="module" src="./firebase-sync-v18.js?v=21"></script>
-<script id="polar-simple-script-v23">
+<script id="polar-tickets-script-v24">
 (function(){
 "use strict";
-const PACKED="MTCa+tx2pr3G9/Mm10f6uwahfJ9FlYPSLcT4sMXzYfkI7u9itKVzyaaJJiOiw0wbPKmx7jUw2BgkWq5lexaIUSKfhGD1ESqE05J+XA4c9Qa9ODzHgsDydt+ezie2Q/ErmZ1LCmLsMg6iPIJOUE/pJKkDM0/kwZ8oqM2A/YNnPZidhm7AjtqqH45zaR2pWJ9ZTkB9LdKGGkf9o/P0mQ7vgcqsm/gnhGG2M0Ipr5PSsmjLDiPqHhCcJ+hy4szm4Dn8tKZYutNtKR0VszzJ8jUqNVlsmIysXCzJt81zXzpRVz9SJqzm5NHxTIwI30DoI7y8XJUiYmrFQWC3x9CrGDjPTnqTSK8B2/A8TGVx6ILEeP2EQbXeg+avHjbo1vr7cKY7iI22Mp34QwqgPPMNEt12jfbeg6sH/FBaKZYmLZEB1im6vP311bclDOSdnrAljZiR45holU/ORLQeWsYNgjTEbXl7lr2rWvhNFiB4G3Z7jA3IAU4v2ezsRgxa0uXd9i+/+JaD+E8eZKhE0jSGzbxJHYq9W58BLwrJPQutIBVDtOvhxgZDDSs5D6JVb5Z/TA3q8jItQTrm83f81a7YkUK6a5mrzQACy23Thn+aDmeKi3oa6wtbSn6X8DE4W6MNn3YWzWxS8XIDGJi8GG18YoLw/n2hgOjbaZCSGBusOv5Qo0xET2sFPHntmn4j6w4q2PzWcGC9vTzQ85prWwULtKa+PQD3HfqoqnuPmwpGnfB1IV8cgtTWAI+yFoCkwEPttOzVexPbB8xaAxGGhee+snjIDgUB7tNcEID10rA8/yUTEETZLo0mWVRfLgJCYxH0q2v39M4Nj5nN0HNyH/56Y/uPSLppbydkbTObtaQg6MwNIpJwYhBUhm77MktPKzqqHkiMAZBvj+SX0NJzk+ru7DVMfK7u5sg8w4FdJjA9gfCczC+sYuYn+74SdpfEfm11bXEGJ1ptpF5JhdmvOb4nrX27gGizTpQB1teRrl/kQR7cSDzAXfO2c5p/Iy9djOfrQbI+SHtJYQGYva7o0YwJgb2widis4J7EQxA=";
-const STORAGE="polar_access_key_v23";
+const PACKED="QqyUCWcbDQRXhOlsTBxIsdBVnoBydNTxtoRs3Tbxn0YhCC+OHPKKuQb6BlWqE43fqTgdnxRkQXkXWf86TdQ7otPLANK6ppYmnF8lKkH00BJBWymi8UpQ0LC7sOROMJn/pD9RpTlyHsX91X3NmdeNCwS28auPCywVCJblblhvj8nApUSeJ+3aStxSGaBfLsKOQ8dn+UHFAvqkzLP97Kw6lEV55f4+0jpoFx04k3vZV1JBnh7AZRT051qyuzg4XMCW/g+a3ZLQJHN2wcaaCLAUA1W8KOrAVWWXS+r1mLCxTW/2K8u2eK2YitUrbBna/q4r47YTrKF2nEjW/fUa8nhoxi7n/yQMan/xBecesrNyIslaehQ4wtrdWuVRayx/STBM5b/h2eFLhR6pRYtEFgFqq0AkxA2BGNoIOxwFzg2hEThOe+3BcJYF7fTQc5y16SftD/ol27MuQrnLb7GC2M+SgXkP0Y/aJuo80+AreLu1FoBN+tP/W5iwAdBynbJdAwRHnrlSzu+AA1xhFKq/ayNpnevMfh/9Hi1gUeNlsGZ/+LK59/VXAsy1d38N7aUdfhbt0mWIfO4qmevifyOHzVmigpwbRenDGR56OMOghm9OsfmD6R3z4RGk6QEPXwn470HK1YHLd4WamhjdYB8XXBlw/v00fXsspKairkwPhYyB8SO/avdJm0jtOP8YS5Z3sC98S20lIcpIXz1/Ge7NqryUXykXM6leibvVJIypWVFpw4NC9pxsz+G704JLqNN7x+JEQw0ZZ3Gq8rEK1iIvGgo8rYU07F7Lu2zfNXh/LOT9pIoefW7tGZmFQgXBjRhZNDzkLj8NHm1l+bd/wZIuFpXcUS8Vb1UFTBbm7CWZKavjQjl+DyF/5Ej6ACWnvmaa0KP8mUvgTZoCJkWkoEfsTKq5msL5DPM8AebItYtkVaZK2tSA9MjxsCUjN0ShGeE+hKuTMY6UGUDFfdJURmWXBgqbijilJMKNUiBsuAflYubcewXagbIGI0Knrg==";
+const STORAGE="polar_access_key_v24";
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const packed=bytes(PACKED),salt=packed.slice(0,16),iv=packed.slice(16,28),encrypted=packed.slice(28);
 const $=id=>document.getElementById(id);
@@ -407,37 +408,31 @@ function enter(data){
  });
  $("polar-folder-link").href=folderUrl;
  window.openPrivateDrive=function(){if(folderUrl)window.open(folderUrl,"_blank","noopener,noreferrer")};
- document.documentElement.classList.add("polar-unlocked");
- document.querySelector(".app")?.removeAttribute("inert");
+ $("files-view").classList.add("polar-tickets-unlocked");
  $("polar-access-code").value="";report("");
- window.switchTab("files");
-}
+ }
 function lock(){
  removeRemembered();folderUrl="";$("polar-doc-grid").replaceChildren();$("polar-folder-link").href="#";
- document.documentElement.classList.remove("polar-unlocked");
- document.querySelector(".app")?.setAttribute("inert","");
- $("polar-access-code").value="";report("");window.scrollTo(0,0);$("polar-access-code").focus();
+ $("files-view").classList.remove("polar-tickets-unlocked");
+ $("polar-access-code").value="";report("");$("polar-access-code").focus();
 }
 function simplify(){
  const view=$("files-view");
  const title=view.querySelector(".pp-page-index");
- if(title)title.hidden=true;
+ if(title){const lead=title.querySelector(".lead");if(lead)lead.textContent="Billetes, entradas y confirmaciones.";}
  const help=view.querySelector(".help-card");
  const localSurfaces=[...view.children].filter(x=>x.classList.contains("surface"));
  const fold=document.createElement("details");fold.className="polar-local-fold";
  const summary=document.createElement("summary");summary.textContent="📲 Documentos sin conexión y copias de este móvil";
  fold.append(summary);
  if(help){help.before(fold);fold.append(help,...localSurfaces)}
- const checklist=$("checklist-view");
- const oldNote=checklist?.querySelector("p.tiny.muted");
- if(oldNote)oldNote.textContent="La checklist se guarda en este móvil.";
- const syncNote=checklist?.querySelector(".pp-sync-note");if(syncNote)syncNote.hidden=true;
- const nav=document.querySelector(".bottom-nav");const main=document.querySelector(".app .main");
- if(nav&&main){main.before(nav);const tickets=nav.querySelector('[data-tab="files"]');if(tickets)nav.prepend(tickets)}
+
 }
 async function start(){
  simplify();
- const app=document.querySelector(".app");app?.setAttribute("inert","");
+ const originalTab=window.switchTab;
+ if(typeof originalTab==="function")window.switchTab=function(tab){originalTab(tab);if(tab==="files")requestAnimationFrame(()=>$("files-view").scrollIntoView({block:"start"}));};
+ window.openPrivateDrive=function(){window.switchTab("files");$("polar-access-code").focus();};
  $("polar-lock").addEventListener("click",lock);
  $("polar-access-form").addEventListener("submit",async e=>{
   e.preventDefault();const button=e.currentTarget.querySelector("button");

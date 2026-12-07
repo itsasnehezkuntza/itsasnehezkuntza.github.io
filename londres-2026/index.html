@@ -52,6 +52,29 @@
 #files-view .polar-local-fold summary{cursor:pointer;font-weight:700;padding:4px}
 #polar-lock{border:0;background:transparent;color:#a73d4d;font-weight:750;padding:8px 0;text-decoration:underline}
 </style>
+<style id="polar-extras-v25">
+#polar-day-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+#polar-today-label{font-size:12px;color:#a73d4d;font-weight:850}
+#polar-today-btn{border:1px solid #d5b7a3;background:#fff8e9;color:#9e4050;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:800}
+#day-strip .polar-real-today{border-color:#b74954!important}
+#day-strip .polar-real-today:after{content:"HOY";font-size:9px;font-weight:900;color:#b74954}
+#day-strip .polar-real-today.on:after{color:inherit}
+#polar-daily-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.polar-extra-card{background:#fffaf0;border:1px solid #e8d5bc;border-radius:14px;padding:15px;box-shadow:0 5px 16px #49334a0a;min-width:0}
+.polar-extra-card h3,.polar-xmas-group h3{font-family:"Fraunces",Georgia,serif;font-size:22px;margin:3px 0 10px;color:#152d45}
+.polar-extra-item{border-top:1px dashed #dcc7b5;padding:11px 0;overflow-wrap:anywhere}
+.polar-extra-item strong{display:block;color:#193b55;font-size:15px}
+.polar-extra-item small{display:block;color:#a04453;font-size:11px;font-weight:800;margin:3px 0}
+.polar-extra-item p{margin:5px 0;font-size:13px;color:#53616a}
+.polar-extra-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.polar-extra-links a,.polar-extra-links button{font:inherit;font-size:12px;font-weight:750;color:#9e4050;border:1px solid #e1c4b4;background:#fffefa;text-decoration:none;border-radius:7px;padding:6px 9px}
+.polar-xmas-group{margin:18px 0}
+.polar-xmas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.polar-xmas-grid .polar-extra-item{border:0;padding:0}
+.polar-budget-note{font-size:11px;color:#6d6660;margin:6px 0}
+@media(max-width:700px){#polar-daily-extras{grid-template-columns:1fr}}
+@media(max-width:420px){.bottom-nav.pp-bottom-nav button{flex:1 1 0!important;min-width:0!important;max-width:65px!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -92,9 +115,11 @@
 <main class="main">
 <section id="days-view" class="view active">
 <div class="pp-page-index"><span class="pp-index-mark">01</span><div><div class="kicker">EL DIARIO DE LONDRES</div><h2 class="section-heading">Un día, una postal</h2><p class="lead">Escoged la fecha. Lo importante primero; el resto se abre cuando haga falta.</p></div><span class="pp-index-decor" aria-hidden="true">✳</span></div>
+<div id="polar-day-tools"><span id="polar-today-label" role="status"></span><button id="polar-today-btn" type="button" hidden>Volver a hoy</button></div>
 <div class="date-strip" id="day-strip" aria-label="Seleccionar día"></div>
 <div id="day-header"></div>
 
+<div id="polar-daily-extras"></div>
 <div id="day-focus" class="day-focus" aria-live="polite"></div>
 <div class="trip-day-layout">
  <section class="map-side trip-map-side">
@@ -131,6 +156,7 @@
 </div>
 </section>
 
+<section id="christmas-view" class="view"><div class="pp-page-index"><span class="pp-index-mark">04</span><div><div class="kicker">EL ÁRBOL DE LA PATRULLA</div><h2 class="section-heading">Compras de Navidad</h2><p class="lead">Adornos, regalos y mercadillos seleccionados según vuestra ruta. Las estrellas indican prioridades.</p></div><span class="pp-index-decor" aria-hidden="true">✦</span></div><div id="polar-christmas-list"></div></section>
 <section id="files-view" class="view">
 <div class="pp-page-index"><span class="pp-index-mark">02</span><div><div class="kicker">EL SOBRE DE VIAJE</div><h2 class="section-heading">Nuestros tickets</h2><p class="lead">Billetes, entradas y confirmaciones. Drive es la carpeta compartida; los archivos añadidos aquí se guardan en este dispositivo.</p><p class="pp-room-shortcut">🔑 Introducid vuestro código para abrir la carpeta compartida.</p></div><span class="pp-index-decor" aria-hidden="true">✉</span></div>
 <section id="polar-gate" aria-label="Acceso a los tickets"><div class="polar-login-card"><div aria-hidden="true" style="font-size:45px">🐾</div><div class="kicker">EL SOBRE DE VIAJE</div><h2>Vuestros tickets</h2><p>Introduce el código de la Patrulla para abrir los documentos.</p><form id="polar-access-form"><label for="polar-access-code">Código de acceso</label><input id="polar-access-code" type="password" placeholder="Introduce vuestro código" autocomplete="off" autocapitalize="off" spellcheck="false" required><label class="polar-remember"><input id="polar-remember" type="checkbox" checked> Recordar en este dispositivo</label><button type="submit">Ver tickets ↗</button><p id="polar-access-status" role="status" aria-live="polite"></p></form><noscript>Activa JavaScript para abrir los tickets.</noscript></div></section>
@@ -201,6 +227,7 @@
 <button data-tab="files" onclick="switchTab('files')"><span class="nav-icon">✉</span><span>Tickets</span></button>
 <button data-tab="checklist" onclick="switchTab('checklist')"><span class="nav-icon">✓</span><span>Maleta</span></button>
 <button data-tab="info" onclick="switchTab('info')"><span class="nav-icon">⌁</span><span>Guía</span></button>
+<button data-tab="christmas" onclick="switchTab('christmas')"><span class="nav-icon">🎄</span><span>Navidad</span></button>
 </nav>
 <div id="toast" role="status" class="toast"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" async onload="if(typeof renderDay==='function')renderDay()" crossorigin="anonymous"></script>
@@ -247,12 +274,12 @@ S('Después','Northern line → Bank','bank','Según conexión','Northern line d
 S('Después','DLR Bank → Shadwell','shadwell','Según conexión','DLR hacia el este, una parada hasta Shadwell.','Transporte'),
 S('Al llegar','Check-in · Marshgate House','home','Paseo desde Shadwell','6 Bromehead Street, E1 2PQ. Confirmad el acceso tardío con el anfitrión.','Alojamiento','lodging'),
 ],legs:[{label:'Gatwick → London Bridge (tren)',ids:['gatwick','londonbridge'],mode:'transit'},{label:'London Bridge → Bank → Shadwell (metro/DLR)',ids:['londonbridge','bank','shadwell'],mode:'transit'},{label:'Shadwell → apartamento',ids:['shadwell','home'],mode:'walking'}]},
-{date:'2026-12-07',n:'7',short:'Lun',long:'Lunes',emoji:'🌉',title:'Tower Bridge, Borough y la City',scope:'3 personas',budget:'',subtitle:'Tower Bridge a las 10:30, Borough Market y paseo por la City.',food:'Comer en Borough Market (opciones de street food) y cenar en casa o cerca de Shadwell.',weather:'Lluvia: más tiempo bajo techo en Hay’s Galleria y Leadenhall Market; el mirador puede cerrar con mal tiempo.',notes:'Borough Market abre excepcionalmente los lunes de diciembre de 2026. Sky Garden queda fuera; The Garden at 120 es la alternativa gratuita y sin reserva.',stops:[
+{date:'2026-12-07',n:'7',short:'Lun',long:'Lunes',emoji:'🌉',title:'Tower Bridge, Borough y la City',scope:'3 personas',budget:'',subtitle:'Tower Bridge a las 10:30, Borough Market y paseo por la City.',food:'Comer en The Black Pig, en Borough Market, y cenar en casa o cerca de Shadwell.',weather:'Lluvia: más tiempo bajo techo en Hay’s Galleria y Leadenhall Market; el mirador puede cerrar con mal tiempo.',notes:'Borough Market abre excepcionalmente los lunes de diciembre de 2026. Sky Garden queda fuera; The Garden at 120 es la alternativa gratuita y sin reserva.',stops:[
 S('09:15','Tower of London · exterior','tower','30 min','Fortaleza histórica, hogar de las Joyas de la Corona. Hoy la vemos desde fuera.','Gratis','', 'Entrar al interior requiere una entrada aparte y bastante más tiempo.'),
 S('09:45','St Katharine Docks','docks','30 min','Pequeño puerto junto al puente, fotogénico y menos concurrido.','Gratis'),
 S('10:30','Tower Bridge · interior','bridge','75 min','Pasarelas elevadas con suelo de cristal y antiguas salas de máquinas.','Entrada','tower','Confirmado para 3 a las 10:30. Entrada por el lado oeste de la Torre Norte. Revisan bolsas: máximo mochilas de 45 × 35 × 20 cm.','https://www.towerbridge.org.uk/whats-on/entry-to-tower-bridge'),
 S('11:50','Hay’s Galleria','hays','20 min','Galería cubierta y antigua zona portuaria con una bonita estructura de hierro.','Gratis'),
-S('12:15','Borough Market · comer','borough','75 min','Uno de los mercados gastronómicos más conocidos de Londres.','Comida','', 'En diciembre de 2026 está previsto que abra también los lunes.','https://boroughmarket.org.uk/events/christmas-at-borough-market/'),
+S('12:15','Borough Market · comer','borough','75 min','Uno de los mercados gastronómicos más conocidos de Londres. Vuestra elección para comer: The Black Pig.','Comida','', 'En diciembre de 2026 está previsto que abra también los lunes.','https://boroughmarket.org.uk/events/christmas-at-borough-market/'),
 S('13:40','London Bridge y The Monument','monument','20 min','El Monument recuerda el Gran Incendio de Londres de 1666. Desde fuera no hay coste.','Gratis'),
 S('14:05','St Dunstan in the East','dunstan','20 min','Ruinas de una iglesia convertidas en un jardín entre edificios de oficinas.','Gratis'),
 S('14:30','The Garden at 120','garden','35 min','Azotea con vistas de la City, acceso gratuito y sin reserva.','Gratis','', 'El acceso depende de condiciones meteorológicas y aforo.','https://fen-court.com/garden-at-120/'),
@@ -452,6 +479,49 @@ async function start(){
 }
 document.addEventListener("DOMContentLoaded",start,{once:true});
 })();
+</script>
+<script id="polar-extras-script-v25">
+
+(function(){
+"use strict";
+const DATA={"xmas":[[7,"Winter by the River","Mercado de regalos y artesanía · 11:00–22:00","Hay’s Galleria / London Bridge City. Si seguís cerca de Borough, podéis volver junto al río.","Winter by the River Hay's Galleria London","https://www.londonbridgecity.co.uk/events/2026/november/winter-by-the-river-2026"],[8,"Harrods Christmas World","Tienda · adornos · después de los museos","Bolas, figuras y adornos de colección. Precios premium; id directamente a la sección navideña.","Harrods Knightsbridge London","https://www.visitlondon.com/things-to-do/shopping/christmas-shopping-hotspots"],[8,"Fortnum & Mason","Tienda · adornos · 14:40","Regalos británicos, adornos para el árbol y crackers. Precios premium.","Fortnum and Mason 181 Piccadilly London","https://www.fortnumandmason.com/stories/the-christmas-shop"],[8,"★ Liberty Christmas Shop","Prioridad · adornos para el árbol","Junto a Carnaby. Bolas, figuras y adornos originales. Dedicad 30–40 min reduciendo Hamleys y Oxford Street, sin perder la entrada reservada.","Liberty London Great Marlborough Street","https://www.visitlondon.com/blog/liberty-at-christmas"],[8,"★ Winter Wonderland · Christmas Market","Mercadillo · entrada reservada 17:00–18:00","Buscad las casetas de Christmas Market: regalos y artesanía, no solo atracciones y comida.","Hyde Park Winter Wonderland London","https://hydeparkwinterwonderland.com/"],[9,"Covent Garden","Tiendas y ambiente · 16:00","Apple Market y tiendas de regalos. Decoración espectacular; no todos los puestos venden adornos.","Apple Market Covent Garden London","https://www.coventgarden.london/"],[9,"Southbank Winter Market","Mercadillo · 18:00","Casetas de artesanía y regalos, aunque mucha comida. Antes de patinar a las 21:00.","Southbank Centre Winter Market London","https://www.visitlondon.com/things-to-do/whats-on/christmas/best-christmas-markets-in-london"],[10,"★ Christmas Under the Canopy","Prioridad · jueves 12:00–20:00","Más de 50 artesanos y diseñadores. Para los dos que seguís en Londres, durante el paseo de King’s Cross.","Canopy Market West Handyside Canopy London","https://canopymarket.co.uk/christmas/"],[10,"Lower Stable Street y Granary Square","Mercadillos · diseño y regalos","Mercado especial del 10 al 13 de diciembre en Lower Stable Street; mercado de invierno en Granary Square.","Lower Stable Street Coal Drops Yard London","https://www.kingscross.co.uk/christmas/markets"],[11,"★ St Albans Charter Market","Prioridad · viernes 9:00–15:00","Jornada adicional con vendedores de regalos, decoración y artículos festivos. Buscad aquí adornos antes de volver.","St Albans Market St Peter's Street","https://www.stalbans.gov.uk/st-albans-market-additional-december-dates"],[11,"St Albans Festive Market","Mercadillo festivo · 9–13 diciembre","Civic Close, junto a Alban Arena: regalos y pequeños detalles, además de comida. Camden es opcional.","Civic Close St Albans AL1 3JZ","https://www.enjoystalbans.com/event/st-albans-festive-market-2/"]],"meals":{"6":[["Cena de llegada","£3–7","Bocadillo o comida de supermercado. Si llegáis tarde, priorizad el apartamento.","Gatwick Airport"]],"7":[["The Black Pig · vuestra elección","£10–15","Borough Market Kitchen. Ciabatta de cerdo asado con miel, trufa y parmesano, su especialidad.","The Black Pig Borough Market Winchester Walk London","https://www.theblackpigsandwiches.co.uk/"],["Cena en casa","£3–7","Supermercado cerca de Shadwell para compensar el gasto de Borough.","Tesco Express Shadwell London"]],"8":[["Franco Manca · South Kensington","£12.50","Pizza; anuncian menú de mediodía de £12.50. Después de los museos, antes de Harrods. Si hay cola, escoged la opción rápida.","Franco Manca 91 Old Brompton Road London","https://www.francomanca.co.uk/restaurants/south-kensington/"],["Opción más barata · meal deal","£4–6","Bocadillo o wrap, bebida y snack en supermercado por South Kensington.","Tesco Express South Kensington London"],["Cena · Winter Wonderland","£5–18","Comprad algo antes de entrar si queréis ahorrar; dentro comparad los precios de los puestos.","Hyde Park Winter Wonderland London"]],"9":[["Chinatown Bakery","£5–9","Bollos rellenos salados y dulces cerca de Leicester Square. Podéis retrasar un poco la comida hasta esta zona.","Chinatown Bakery Newport Place London"],["Alternativa · Chinatown","£10–15","Plato de arroz o fideos en los restaurantes de Wardour Street; mirad la carta exterior y el servicio.","Wardour Street Chinatown London"],["Cena · antes de patinar","£4–15","Meal deal o plato caliente en Southbank. Dejad margen para Somerset House a las 21:00.","Southbank Centre London"]],"10":[["Beigel Bake · Brick Lane","£4–10","Bagel de salmón con queso crema o el clásico de carne salada. 159 Brick Lane, abierto 24 h.","Beigel Bake 159 Brick Lane London","https://www.beigelbake.co.uk/"],["Cena · Canopy Market / King’s Cross","£8–15","Los dos que os quedáis: comparad puestos o comprad un meal deal antes de volver.","Canopy Market King's Cross London","https://canopymarket.co.uk/christmas/"]],"11":[["Comida · St Albans Market","£6–12","Plato de los puestos del mercado, o panadería si preferís ahorrar. Comed antes del tren de vuelta.","St Albans Market St Peter's Street","https://www.stalbans.gov.uk/visit-st-albans-markets"],["Cena · Camden o apartamento","£4–15","Si vais a Camden, comparad puestos; si estáis cansados, supermercado y cena en casa.","Camden Market London"]],"12":[["Desayuno y aeropuerto","£3–8","Comprad desayuno y comida para el viaje la noche anterior. Priorizad llegar a Gatwick a tiempo.","Gatwick Airport"]]}};
+const $=id=>document.getElementById(id);
+const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+escape(url)+'">'+escape(label)+' ↗</a>';
+const londonDate=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(k=>p.find(x=>x.type===k).value).join("-")};
+const todayIndex=()=>DAYS.findIndex(d=>d.date===londonDate());
+let seenDate=londonDate();
+function item(r,food){const [name,tag,desc,location,url]=food?r:r.slice(1);return '<div class="polar-extra-item"><strong>'+escape(name)+'</strong><small>'+escape(tag)+(food?' por persona · orientativo':'')+'</small><p>'+escape(desc)+'</p><div class="polar-extra-links">'+link(map(location),"Mapa")+(url?link(url,food?"Web / carta":"Información"):"")+'</div></div>'}
+function renderExtras(){
+ const d=DAYS[state.day];if(!d)return;
+ const i=todayIndex(),btn=$("polar-today-btn");
+ $("polar-today-label").textContent=i<0?"Selecciona un día del viaje":state.day===i?"● HOY · "+DAYS[i].long+" "+DAYS[i].n+" de diciembre":"Hoy es "+DAYS[i].long+" "+DAYS[i].n+" · estás viendo "+d.long+" "+d.n;
+ btn.hidden=i<0||state.day===i;
+ document.querySelectorAll("#day-strip .day-chip").forEach((b,j)=>{b.classList.toggle("polar-real-today",j===i);if(j===i)b.setAttribute("aria-current","date");else b.removeAttribute("aria-current")});
+ const festive=DATA.xmas.filter(x=>x[0]===Number(d.n)),food=DATA.meals[d.n]||[];
+ $("polar-daily-extras").innerHTML='<section class="polar-extra-card"><div class="kicker">PARA COMER SIN GASTAR DE MÁS</div><h3>🍴 Dónde comer</h3>'+food.map(x=>item(x,true)).join("")+'<p class="polar-budget-note">Presupuesto estimado por persona, no precio garantizado; mirad la carta y posibles cargos de servicio.</p></section><section class="polar-extra-card"><div class="kicker">REGALOS Y ADORNOS</div><h3>🎄 Navidad de este día</h3>'+(festive.length?festive.map(x=>item(x,false)).join(""):'<p class="lead">Sin compras navideñas previstas; priorizad el traslado.</p>')+'<div class="polar-extra-links"><button id="polar-all-xmas" type="button">Ver todas las compras navideñas ↗</button></div></section>';
+ $("polar-all-xmas").addEventListener("click",()=>window.switchTab("christmas"));
+}
+function renderChristmas(){
+ $("polar-christmas-list").innerHTML=DAYS.map(d=>{const items=DATA.xmas.filter(r=>r[0]===Number(d.n));return items.length?'<section class="polar-xmas-group"><h3>'+escape(d.long)+" "+escape(d.n)+' de diciembre</h3><div class="polar-xmas-grid">'+items.map(r=>'<article class="polar-extra-card">'+item(r,false)+'</article>').join("")+'</div></section>':""}).join("");
+}
+function selectToday(){const i=todayIndex();if(i>=0){state.day=i;save();renderDay();document.querySelector("#day-strip .polar-real-today")?.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"})}}
+function checkDate(){const now=londonDate();if(now!==seenDate){seenDate=now;const i=todayIndex();if(i>=0){state.day=i;save();renderDay()}else renderExtras()}}
+function start(){
+ const oldRender=window.renderDay;window.renderDay=function(){oldRender.apply(this,arguments);renderExtras()};
+ const oldTab=window.switchTab;window.switchTab=function(tab){oldTab.apply(this,arguments);if(tab==="christmas"){renderChristmas();requestAnimationFrame(()=>$("christmas-view").scrollIntoView({block:"start"}))}};
+ $("polar-today-btn").addEventListener("click",selectToday);
+ renderChristmas();
+ const i=todayIndex();if(i>=0){state.day=i;save()}
+ renderDay();
+ const strip=$("day-strip"),current=strip.querySelector(".polar-real-today");if(current)strip.scrollLeft=Math.max(0,current.offsetLeft-strip.offsetLeft-strip.clientWidth/2+current.clientWidth/2);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDate()});
+ window.addEventListener("pageshow",checkDate);setInterval(checkDate,30000);
+}
+document.addEventListener("DOMContentLoaded",start,{once:true});
+})();
+
 </script>
 </body>
 </html>

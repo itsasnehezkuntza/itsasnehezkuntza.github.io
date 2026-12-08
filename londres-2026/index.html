@@ -96,6 +96,23 @@
 #photos-view [hidden]{display:none!important}
 @media(max-width:600px){.bottom-nav.pp-bottom-nav button{flex:1 1 0!important;min-width:0!important;max-width:65px!important;font-size:9px!important}.bottom-nav.pp-bottom-nav{gap:0!important}}
 </style>
+<style id="polar-progress-v28">
+#polar-countdown[hidden],#polar-countdown.polar-countdown-departed{display:none!important}
+#polar-visit-progress{margin:12px 0;padding:13px 15px;border:1px solid #e8d5bc;border-radius:12px;background:#fffaf0;color:#193b55}
+#polar-visit-progress .polar-progress-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800}
+#polar-visit-progress progress{width:100%;height:10px;display:block;margin:8px 0 4px;accent-color:#448565}
+#polar-visit-progress small{font-size:11px;color:#586b67}
+#days-view .polar-visit-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #cabbaa;background:#fffefa;color:#193b55;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800;min-height:36px;cursor:pointer}
+#days-view .polar-visit-toggle[aria-pressed=true]{background:#dcefe1;color:#205d3c;border-color:#94c8a4}
+#days-view .stop.polar-visited .stop-body,#days-view .focus-stop.polar-visited{background:#e5f3e8!important;border:1px solid #98c5a6!important;box-shadow:none!important}
+#days-view .stop.polar-visited .stop-name,#days-view .focus-stop.polar-visited .focus-stop-copy strong{color:#235e40!important}
+#days-view .stop.polar-visited .stop-time{color:#2d7650}
+#days-view .polar-focus-wrap{display:flex;flex-direction:column;min-width:0;gap:5px}
+#days-view .polar-focus-wrap .focus-stop{width:100%;flex:1}
+#days-view .polar-focus-wrap .polar-visit-toggle{align-self:flex-end;margin-bottom:5px}
+#day-strip .polar-day-complete:not(.on){background:#e5f3e8!important;border-color:#98c5a6!important}
+#day-strip .polar-day-complete .day-chip-symbol:after{content:" ✓";font-size:13px;color:#36865b}
+</style>
 </head>
 <body>
 <div class="app">
@@ -141,6 +158,7 @@
 <div id="day-header"></div>
 
 <div id="polar-daily-extras"></div>
+<section id="polar-visit-progress" aria-label="Progreso del día"><div class="polar-progress-top"><span>🐾 Nuestro progreso</span><strong id="polar-visit-count" aria-live="polite"></strong></div><progress id="polar-visit-bar" value="0" max="1" aria-label="Paradas completadas"></progress><small>Marca las visitas que ya habéis hecho. Se guardan en este móvil.</small></section>
 <div id="day-focus" class="day-focus" aria-live="polite"></div>
 <div class="trip-day-layout">
  <section class="map-side trip-map-side">
@@ -435,7 +453,7 @@ async function importBackup(event){let file=event.target.files?.[0];event.target
 <script id="polar-tickets-script-v24">
 (function(){
 "use strict";
-const PACKED="QqyUCWcbDQRXhOlsTBxIsQ9Qb73JRXBUFQdOBQX9jZrVEzx9igYUH0+3yus2tic7+LkJW/pHcU3B3fsamGpD96BA2HC/KzNRP6oYrs1ctL3bZvg7h8MkwMWQp5gg5YRPqdXKjrgAWMsz4Wq04RnHNXLsGMRzBpsUnnnk4gJhCihIf6Vn9qZCfkJQPerPXHCkc60a2ODD9aik+6uRWBvti6hENiOD9hiwPVKjxbZcyKS7FSAXNi4XD9OFR4pH6iVh8WbDA+lXpSrT2b9rvXxhK/k2+tFnm6q8n2LjFkrCZpvMqlodjfxwcsU9g9P+gmG/scLsHOoT5k0/VVUiKKw/UejHzhALSHWJkAM19pJgIAOUXhq1i8f0smGdhUEsHA1gL2uJl2oJY4rBp/PWYC1x0qsykUc+VBP3r7i5o7gTsp3jTIkF+1kP3q+FkZYF2Mq8KBcZOccAQ4N/y1ygJvInBlXt7nvIpKizjKf8h44brQWzxDHsJRcg02dqo9fUtfNPLnjwQVTBYYTn3VTtaqKeOtS4/3DuyjDT0YCqtpSFlQo1tTEqUUECJdKF6A/f45tSM9/l0dPeaP4PZf4dF/kDOPSPR2pOHJsuigFu6zQQ8hYt1ctvCT0j3VKm3vh1qe1q7M3IBA7X46pMz6kXJUzdZpaMEvdPqgDAuSdMifbzTMQplFNkQH5ga51Fh1FEM3yWFt4LGlaU5ljOMoxEVnS/DZhgMvPRUME0bJWXTt3qLf32Y4y7dolpfSJ/Uur/3Cw5oi+9cgCWsJGzp77hZNFVhz500rjtgXkSEOIb3pUI/g1kaRBdIpVjOahGpWishNS0ZHNUabl3oeHZpss1wyFP2guIex/ifr6gYfVOinRmQ/6LUxFg6DVR5sZNSwe4RnTqb0JoHL+Jjj6ZsUTfTYA1Sil3DjVPjijs69qATtKYq90LHwmD8rKktD7PcGCkf1PZYiAUrbQ6Pz/IhDDl95O7I16g9BfQ0D6uq+L0HxvQKUjZ6A8ThjM0FnYIj24fzCfYQVeNgYXMS0RVEA/InPzFE3mcDIA8kTf6TXC/kP/RttEIh0nXpAPYVkoVBSAS1dBIisC6MqrnoDHqQChp0WNBsE8v8ad716elTFGwwG9mFSEKR8Rvb1wHs78e7NUCr/I=";
+const PACKED="QqyUCWcbDQRXhOlsTBxIsVFzCDORcd9L9zVDY53y3K3FF91hfnmFoP6dj0Jb1nLKBdJe5RJUoM6RJs5TtRBIbrq1wTnufjbI4PDLskxddFksk7i+SJHrsr1OlNgV4skKwdJbrP7Yc/1O0xtNpsxAXA4L+J7ZTrg7VwZJnzTRKRP+5UK8s90q8q4kvmsRKigJLUUMwQ/w0xqZHJEpNMN+DF8dg6cmLarq+3FoWObj1HsZSc2n6Z7v4LQaJyBvOmMv72FC17oVqaqCVqsOtsdQxKqMCIcDURswnqhx2y23W0dj7TO8DNxZ/KxuvZl0vNgrrGpI1TZ8Kt/LK2tNeGKkP88foJb7AuPnQ5YxC7KnB6txt+ZMjARGL62+M0Z/nxLiA9iF1tlv07aq/Wb3R1FIW6s6FrUtuU0DaoA+9c8gKH1pFssQmC1W3xLB3qH6SAXcONGM2jc4aEnCpC/1CTAkdjiVrVZMtcRQFfgrJ9t8fZqU7V+DKATnfVoVtNDQh+WBX4NujMlNeS4kzkpPnybGJPwuU/xBZsIC6UodJz2WEDrEDNwDvEkjTa9bDqKviDMrTUic18cZni1/UjwzFyiqX2OlF6BsKmxPo9cPOxyI1lP77MJBnF42XTVBsnos1PZZWPWgT0MS/cRkYitLYcpukaxPKHFJiZUEE+70ek2/OQ02HD+w4Rc7tmcyIIjDTbod6Qkc19TCXEZs+mg3k7jqAWqm0PBpjF5BEV1/yjsve59cINhHyCzNHKyV/sBQBCbkvsY9rJaXl8u2Ay40GN9LNT86A76AcHs1uSd9kz9DwZWztE/06t8128ZG6S8=";
 const STORAGE="polar_access_key_v24";
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const packed=bytes(PACKED),salt=packed.slice(0,16),iv=packed.slice(16,28),encrypted=packed.slice(28);
@@ -605,6 +623,43 @@ async function start(){
  select.onchange=async()=>{const photo=items[selected];if(!photo)return;const updated={...photo,place:select.value};try{await write("put",updated);items[selected]=updated;renderGallery();report("Ubicación guardada.")}catch(e){report("No se pudo guardar la ubicación.")}};
  $("polar-photo-delete").onclick=async()=>{const photo=items[selected];if(!photo||!confirm("¿Quitar esta foto solo del carrusel de este móvil?"))return;try{await write("delete",photo.id);URL.revokeObjectURL(objectUrls.get(photo.id));objectUrls.delete(photo.id);items.splice(selected,1);renderGallery();report("Foto quitada. El original en iCloud no se ha modificado.")}catch(e){report("No se pudo quitar la foto.")}};
 }
+document.addEventListener("DOMContentLoaded",start,{once:true});
+})();
+
+</script>
+<script id="polar-progress-script-v28">
+
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const departure=Date.parse("2026-12-06T13:35:00Z");
+function hideCountdown(){const clock=$("polar-countdown");if(clock&&Date.now()>=departure)clock.hidden=true}
+hideCountdown();const countdownTimer=setInterval(()=>{hideCountdown();if(Date.now()>=departure)clearInterval(countdownTimer)},1000);
+document.addEventListener("visibilitychange",hideCountdown);
+const STORE="polar_visit_progress_v28";
+let progress={};
+try{const old=JSON.parse(localStorage.getItem(STORE)||"{}");if(old&&typeof old==="object"&&!Array.isArray(old))progress=old}catch(e){}
+const key=(d,i)=>d.date+":"+i;
+const isDone=(d,i)=>progress[key(d,i)]===true;
+function update(d,i){const k=key(d,i);if(progress[k])delete progress[k];else progress[k]=true;try{localStorage.setItem(STORE,JSON.stringify(progress))}catch(e){window.toast?.("No se pudo guardar el progreso; se conserva mientras la página esté abierta.")}paint()}
+function button(d,i){const b=document.createElement("button");b.type="button";b.className="polar-visit-toggle";b.dataset.visitIndex=String(i);b.onclick=()=>update(d,i);return b}
+function paint(){
+ const d=DAYS[state.day];if(!d)return;
+ const count=d.stops.filter((s,i)=>isDone(d,i)).length;
+ const counter=$("polar-visit-count");if(counter)counter.textContent=count+" / "+d.stops.length+" hechas";
+ const bar=$("polar-visit-bar");if(bar){bar.max=d.stops.length||1;bar.value=count}
+ document.querySelectorAll("#timeline .stop").forEach((el,i)=>el.classList.toggle("polar-visited",isDone(d,i)));
+ document.querySelectorAll("#day-focus .focus-stop[data-stop]").forEach(el=>el.classList.toggle("polar-visited",isDone(d,Number(el.dataset.stop))));
+ document.querySelectorAll("#days-view [data-visit-index]").forEach(b=>{const i=Number(b.dataset.visitIndex),done=isDone(d,i);b.setAttribute("aria-pressed",String(done));b.textContent=done?"✓ Hecho":"Marcar hecho";b.setAttribute("aria-label",(done?"Desmarcar ":"Marcar como hecho ")+(d.stops[i]?.title||"parada"))});
+ document.querySelectorAll("#day-strip .day-chip").forEach((b,i)=>{const day=DAYS[i];b.classList.toggle("polar-day-complete",!!day&&day.stops.length>0&&day.stops.every((s,j)=>isDone(day,j)))});
+}
+function decorate(){
+ const d=DAYS[state.day];if(!d)return;
+ document.querySelectorAll("#timeline .stop").forEach((el,i)=>{const actions=el.querySelector(".stop-actions")||el.querySelector(".stop-body");if(actions&&!el.querySelector("[data-visit-index]"))actions.append(button(d,i))});
+ document.querySelectorAll("#day-focus .focus-stop[data-stop]").forEach(el=>{const i=Number(el.dataset.stop);if(!Number.isInteger(i)||!d.stops[i]||el.parentElement.classList.contains("polar-focus-wrap"))return;const wrap=document.createElement("div");wrap.className="polar-focus-wrap";el.before(wrap);wrap.append(el,button(d,i))});
+ paint();
+}
+function start(){const prev=window.renderDay;if(typeof prev==="function")window.renderDay=function(){prev.apply(this,arguments);decorate()};decorate();window.addEventListener("storage",e=>{if(e.key!==STORE)return;try{progress=JSON.parse(e.newValue||"{}")||{};paint()}catch(err){}})}
 document.addEventListener("DOMContentLoaded",start,{once:true});
 })();
 
